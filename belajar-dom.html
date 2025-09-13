@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar DOM</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    #judul { color: darkblue; }
+    .merah { color: red; }
+    footer {
+      margin-top: 40px;
+      padding: 15px;
+      border-top: 1px solid #ccc;
+      font-size: 14px;
+      color: #555;
+    }
+    footer a {
+      color: darkblue;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Elemen awal -->
+  <h1 id="judul">Halo!</h1>
+  <p class="teks">Selamat datang di belajar DOM</p>
+  
+  <!-- Tombol -->
+  <button id="btnUbah">Ubah Judul</button>
+  <button id="btnTambah">Tambah Paragraf</button>
+  <button id="btnHapus">Hapus Paragraf</button>
+
+  <script>
+    // === 1. Mengakses elemen ===
+    const judul = document.getElementById("judul");
+    const tombolUbah = document.getElementById("btnUbah");
+    const tombolTambah = document.getElementById("btnTambah");
+    const tombolHapus = document.getElementById("btnHapus");
+
+    // === 2. Event untuk mengubah teks dan style ===
+    tombolUbah.addEventListener("click", function() {
+      judul.textContent = "Judul sudah diubah!";
+      judul.classList.toggle("merah");
+    });
+
+    // === 3. Event untuk menambah elemen baru ===
+    tombolTambah.addEventListener("click", function() {
+      let pBaru = document.createElement("p");
+      pBaru.textContent = "Ini paragraf tambahan.";
+      document.body.appendChild(pBaru);
+    });
+
+    // === 4. Event untuk menghapus elemen pertama dengan class "teks" ===
+    tombolHapus.addEventListener("click", function() {
+      let paragraf = document.querySelector(".teks");
+      if (paragraf) {
+        paragraf.remove();
+      } else {
+        alert("Tidak ada paragraf lagi untuk dihapus!");
+      }
+    });
+  </script>
+
+  <!-- Footer Referensi -->
+  <footer>
+    <strong>Referensi:</strong><br>
+    1. MDN Web Docs – 
+    <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model" target="_blank">
+      Document Object Model (DOM)
+    </a><br>
+    2. W3Schools – 
+    <a href="https://www.w3schools.com/js/js_htmldom.asp" target="_blank">
+      JavaScript HTML DOM
+    </a>
+  </footer>
+</body>
+</html>
